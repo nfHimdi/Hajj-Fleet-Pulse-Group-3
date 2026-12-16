@@ -29,7 +29,6 @@ Run from the project root:
 .\tools\restore_final.ps1
 ```
 
-
 This starts the database service and restores the final
 database into transit_demo_group3.
 

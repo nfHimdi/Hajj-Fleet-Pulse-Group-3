@@ -34,8 +34,8 @@ try {
 
     $ready = $false
 
-    for ($i = 0; $i -lt 30; $i++) {
-        docker compose exec -T db pg_isready -U student -d postgres | Out-Null
+    for ($i = 0; $i -lt 90; $i++) {
+        docker compose exec -T db pg_isready -h 127.0.0.1 -p 5432 -U student -d postgres -q
 
         if ($LASTEXITCODE -eq 0) {
             $ready = $true

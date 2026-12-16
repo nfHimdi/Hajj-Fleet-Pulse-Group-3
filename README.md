@@ -44,6 +44,238 @@ backup/Hajj_Fleet_Pulse_Group3_Final_20261216_194857.dump
 
 No simulator replay is required for this restore workflow.
 
+## Run the Project from Scratch (PowerShell)
+
+Use a separate Docker Compose project with free host ports 5432 and 8080.
+Stop any conflicting local containers without deleting their volumes. Do not
+run initial-load or transformation scripts on the restored demonstration database.
+The following is a source-based runbook derived from the submitted scripts;
+the recorded full local capture and saved-data rebuild are the validated results,
+not a new end-to-end execution of this runbook on another computer.
+
+### A. Environment and empty capture database
+
+From the repository root, in a fresh PowerShell session:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$env:COMPOSE_PROJECT_NAME = 'group3_capture'
+$env:SIM_CONFIG_FILE = '/config/course.json'
+$env:SIM_AUTOSTART = 'false'
+$env:SIM_SPEED_FACTOR = '10'
+$env:REPORT_MEAN_SEC = '5'
+$env:REPORT_SEED = '2901'
+# Use an unprotected LOCAL simulator only; do not reuse shared credentials.
+Remove-Item Env:API_TOKEN, Env:ADMIN_TOKEN, Env:SIM_TOKEN -ErrorAction SilentlyContinue
+
+docker compose up -d --build db sim
+if ($LASTEXITCODE -ne 0) { throw 'Compose startup failed' }
+docker compose exec -T db pg_isready -U student -d postgres
+```
+
+Wait until PostgreSQL accepts connections and `Invoke-RestMethod
+http://localhost:8080/health` reports `ok: true`. Use a new database name for
+each capture (including a shared capture); never truncate historical raw data.
+
+```powershell
+$Db = 'transit_capture_' + (Get-Date -Format yyyyMMdd_HHmmss)
+docker compose exec -T db createdb -U student -T template0 $Db
+if ($LASTEXITCODE -ne 0) { throw 'New database creation failed' }
+$env:DATABASE_URL = "postgresql://student:student@127.0.0.1:5432/$Db"
+$env:PGCLIENTENCODING = 'UTF8'
+$OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+
+function Run-Sql([string]$File, [string]$Database = $Db) {
+    Get-Content -LiteralPath $File -Raw -Encoding UTF8 |
+        docker compose exec -T db psql -X -U student -d $Database -v ON_ERROR_STOP=1 -P pager=off
+    if ($LASTEXITCODE -ne 0) { throw "SQL failed: $File" }
+}
+
+Run-Sql 'sql/00-init.sql'
+Run-Sql 'sql/ddl/01_raw_tables.sql'
+Run-Sql 'sql/ddl/02_reference_tables.sql'
+Run-Sql 'sql/ddl/03_bus_plan_bridge.sql'
+Run-Sql 'sql/ddl/04_run_identity.sql'
+
+py -3.13 -m venv .venv
+if ($LASTEXITCODE -ne 0) { throw 'Python environment creation failed' }
+$Python = '.\.venv\Scripts\python.exe'
+& $Python -m pip install -r ingest/requirements.txt
+if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
+& $Python ingest/reference_loader.py
+if ($LASTEXITCODE -ne 0) { throw 'CSV loading failed' }
+& $Python ingest/bus_plan_loader.py --base-url http://localhost:8080 --page-size 5000
+if ($LASTEXITCODE -ne 0) { throw 'Bus-plan loading failed' }
+```
+
+The loaders read the supplied UTF-8 CSV files and page through `/buses`.
+The local simulator must expose the full reference fleet (not a filtered subset).
+
+### B. Capture the full feed
+
+For the instructor's graded run, obtain the actual shared HTTP base URL,
+WebSocket URL, access token and start schedule from the instructor. Use the
+same empty database preparation above, but start only the local `db` service
+and replace the local bus-plan loader call with the shared one below.
+Set credentials in the current shell only; do not put them in URLs, README,
+Git, screenshots, or logs. The shared instance is read-only.
+
+```powershell
+# Shared run only: enter the instructor-provided endpoints and token.
+$Base = Read-Host 'Shared HTTP base URL'
+$Ws = Read-Host 'Shared WebSocket positions URL'
+$secure = Read-Host 'Shared access token' -AsSecureString
+$env:SIM_TOKEN = [System.Net.NetworkCredential]::new('', $secure).Password
+$env:API_TOKEN = $env:SIM_TOKEN
+& $Python ingest/bus_plan_loader.py --base-url $Base --page-size 5000
+if ($LASTEXITCODE -ne 0) { throw 'Shared bus-plan loading failed' }
+& $Python ingest/ingester.py --status-url "$($Base.TrimEnd('/'))/status" --ws-url $Ws --run-clock dt
+# After the run has ended and the ingester has exited:
+Remove-Item Env:SIM_TOKEN, Env:API_TOKEN -ErrorAction SilentlyContinue
+```
+
+For a **local** practice run instead, start the ingester first:
+
+```powershell
+& $Python ingest/ingester.py --run-clock dt
+```
+
+Wait for `WebSocket connected`. In a second PowerShell window start the local
+simulator (do not use this command on a shared instance):
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:8080/simulator/start -ContentType 'application/json' -Body '{}'
+```
+
+The ingester defaults to the assignment's device-time (`dt`) run selection;
+`--run-clock st` is only the alternative used in the archived local experiment.
+It polls status, preserves original JSON, writes transactional micro-batches,
+and reconnects automatically. It keeps waiting by default after the feed ends.
+For the graded capture, connect before the first report, keep the process running
+unattended through the end and late-report drain, verify final simulator status
+and counts, then stop with Ctrl+C (the program flushes pending rows on a normal
+stop). Do not use a short `--seconds` limit for the graded run. A fresh run can
+have different counts; do not substitute archived counts for its actual results.
+
+Back in the first shell, check ingestion reconciliation before transformations:
+
+```powershell
+docker compose exec -T db psql -X -U student -d $Db -v ON_ERROR_STOP=1 -c "SELECT (SELECT COUNT(*) FROM raw.position) AS captured, (SELECT COALESCE(SUM(rows_inserted),0) FROM raw.load_audit) AS audited; SELECT run_no, running, finished, reports_sent FROM raw.sim_status ORDER BY status_id DESC LIMIT 5;"
+```
+
+Compare against the actual final simulator counter and keep the run evidence.
+For the archived single-run dataset, `sql/analytics/133_ingestion_rate.sql`
+compares records per minute with active buses / 5 (scaled by observed seconds).
+That script is scoped to run 1; adapt the run filter for other runs.
+
+### C. Transform and analyze the new capture
+
+Run each file once in the following order against the fresh capture database.
+Stop on any failed assertion; do not bypass checks or apply historical migrations
+indiscriminately. These scripts include data-dependent checks (for example, fleet
+and slowest-plan coverage), so a new feed must be validated on its own merits.
+
+```powershell
+$Stages = @(
+    'sql/ddl/05_normalized_reference_schema.sql'
+    'sql/transform/06_load_normalized_reference_core.sql'
+    'sql/transform/07_load_normalized_reference_spatial.sql'
+    'sql/ddl/09_data_quality_schema.sql'
+    'sql/transform/10_clean_positions.sql'
+    'sql/transform/11_reject_gps_jumps.sql'
+    'sql/transform/12_isolate_gps_edges.sql'
+    'sql/transform/13_dq_hourly_summary.sql'
+    'sql/transform/14_segment_trajectory_points.sql'
+    'sql/transform/15_build_bus_trajectories.sql'
+    'sql/transform/16_build_zone_events.sql'
+    'sql/transform/17_gps_boundary_review.sql'
+    'sql/analytics/01_bus_speed.sql'
+    'sql/analytics/01b_plan_speed.sql'
+)
+foreach ($Stage in $Stages) { Run-Sql $Stage }
+
+docker compose exec -T db psql -X -U student -d $Db -v ON_ERROR_STOP=1 -c "CREATE INDEX idx_position_geom_utm_gist ON silver.position USING gist (ST_Transform(geom,32637)); ANALYZE silver.position;"
+if ($LASTEXITCODE -ne 0) { throw 'Spatial index deployment failed' }
+Run-Sql 'sql/analytics/140_demo_queries.sql'
+```
+
+The DQ stage preserves raw rows, assigns accepted/rejected records, and uses
+simulated time. Trajectory segmentation precedes zone events and analytics.
+Q1 is implemented by `01_bus_speed.sql` and `01b_plan_speed.sql`.
+Q2's full local-run benchmark is `125_full_run_q2_benchmarks.sql` (see below).
+`08_refresh_normalized_reference.sql` is a controlled reference refresh, not an
+additional initial-load step. The older 02a/02b/02c/03/04/05 analytics scripts
+are historical experiments and audits, not required fresh-capture stages.
+
+## Reproduce the Saved Local Dataset (No New Capture)
+
+This is distinct from the shared graded run and from a fresh local capture.
+For the portable demo, use the Quick Start restore command. For the historical
+14-stage SQL rebuild and five fingerprint checks, use a separate checkout and
+Docker Compose project, with the original project's containers stopped if they
+occupy the same host ports. Do not delete any volumes. In that clean environment:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$env:COMPOSE_PROJECT_NAME = 'group3_reproduce'
+.\tools\restore_final.ps1 -Database transit_demo_group3
+# Create the fixed baseline name required by rebuild_pipeline.ps1.
+# createdb refuses an existing target; never overwrite an existing database.
+docker compose exec -T db createdb -U student -T transit_demo_group3 transit_local_full
+if ($LASTEXITCODE -ne 0) { throw 'Baseline clone failed' }
+
+$Rebuild = 'transit_rebuild_' + (Get-Date -Format yyyyMMdd_HHmmss)
+$Dump = '/tmp/group3_raw_ref_' + [guid]::NewGuid().ToString('N') + '.dump'
+docker compose exec -T db pg_dump -U student -d transit_local_full -Fc -n raw -n ref -f $Dump
+if ($LASTEXITCODE -ne 0) { throw 'Raw/reference export failed' }
+docker compose exec -T db createdb -U student -T template0 $Rebuild
+if ($LASTEXITCODE -ne 0) { throw 'Rebuild database creation failed' }
+docker compose exec -T db psql -X -U student -d $Rebuild -v ON_ERROR_STOP=1 -c "CREATE EXTENSION IF NOT EXISTS mobilitydb CASCADE; CREATE SCHEMA silver; CREATE SCHEMA dq; CREATE SCHEMA mob; CREATE SCHEMA dw;"
+if ($LASTEXITCODE -ne 0) { throw 'Rebuild initialization failed' }
+docker compose exec -T db pg_restore -U student -d $Rebuild --exit-on-error --no-owner --no-privileges $Dump
+if ($LASTEXITCODE -ne 0) { throw 'Raw/reference restore failed' }
+docker compose exec -T db rm -f $Dump
+if ($LASTEXITCODE -ne 0) { throw 'Temporary dump cleanup failed' }
+.\tools\rebuild_pipeline.ps1 -Database $Rebuild
+```
+
+The rebuild script checks the archived local baseline counts and compares the
+new database with `transit_local_full`. It writes a new run log to
+`docs/evidence/142_6_B_Reproducible_SQL_Pipeline.log`; preserve the submitted
+historical log by using a separate checkout. Expected historical results:
+14/14 stages, 5/5 matching fingerprints and 12 GPS advisory candidates.
+The database preparation commands above are a documented reproduction procedure;
+the submitted historical evidence records the successful rebuild itself.
+
+### Q2 benchmark reproduction on a disposable clone
+
+The saved local dataset contains the deployed GiST index, whereas the original
+benchmark began without that index. Run the benchmark on a disposable clone only,
+with its database-name guard and the extra index removal adjusted in memory.
+No submitted SQL file is edited. The benchmark itself drops the constraint-backed
+indexes inside a transaction, checks the zero-index baseline, performs one
+warm-up plus five measured trials per phase, and rolls back. Do not run this
+against a live ingestion database. Timing will vary by machine.
+
+```powershell
+$Bench = 'transit_bench_' + (Get-Date -Format yyyyMMdd_HHmmss)
+docker compose exec -T db createdb -U student -T transit_local_full $Bench
+if ($LASTEXITCODE -ne 0) { throw 'Benchmark clone failed' }
+$OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+$Sql = Get-Content 'sql/analytics/125_full_run_q2_benchmarks.sql' -Raw -Encoding UTF8
+$Sql = $Sql.Replace("current_database() <> 'transit_local_full'", "current_database() <> '$Bench'")
+$Lock = 'LOCK TABLE silver.position IN ACCESS EXCLUSIVE MODE;'
+if (-not $Sql.Contains($Lock)) { throw 'Benchmark anchor missing' }
+$Sql = $Sql.Replace($Lock, $Lock + "`nDROP INDEX IF EXISTS silver.idx_position_geom_utm_gist;")
+$Sql | docker compose exec -T db psql -X -U student -d $Bench -v ON_ERROR_STOP=1 -P pager=off
+if ($LASTEXITCODE -ne 0) { throw 'Benchmark execution failed' }
+```
+
+See `docs/evidence/125_Full_Run_Q2_Benchmarks.log` for the original measured
+results and `docs/evidence/133_Ingestion_Rate.csv` for the row-count report.
+The exact reproduction commands above have not been rerun on an independent
+computer; the existing evidence refers to the team's local environment.
+
 ## Explore Results
 
 ```powershell
@@ -54,7 +286,8 @@ docker compose exec db psql -U student -d transit_demo_group3
 SELECT * FROM dq.summary;
 SELECT * FROM dq.gps_boundary_review;
 SELECT * FROM mob.bus_speed LIMIT 10;
-SELECT * FROM mob.plan_speed ORDER BY mean_bus_run_kmh LIMIT 5;
+SELECT * FROM mob.plan_speed WHERE mean_bus_run_kmh IS NOT NULL
+ORDER BY mean_bus_run_kmh LIMIT 5;
 SELECT * FROM mob.zone_event LIMIT 10;
 ```
 
@@ -241,7 +474,8 @@ The rebuild script is available at:
     tools/rebuild_pipeline.ps1
 
 It requires an isolated database containing the raw and
-reference schemas from the validated local capture.
+reference schemas from the validated local capture, plus the fixed
+comparison database `transit_local_full` (see the reproduction runbook above).
 
 Evidence:
 

@@ -70,7 +70,22 @@ Remove-Item Env:API_TOKEN, Env:ADMIN_TOKEN, Env:SIM_TOKEN -ErrorAction SilentlyC
 
 docker compose up -d --build db sim
 if ($LASTEXITCODE -ne 0) { throw 'Compose startup failed' }
-docker compose exec -T db pg_isready -U student -d postgres
+$ready = $false
+
+for ($i = 0; $i -lt 90; $i++) {
+    docker compose exec -T db pg_isready -h 127.0.0.1 -p 5432 -U student -d postgres -q
+
+    if ($LASTEXITCODE -eq 0) {
+        $ready = $true
+        break
+    }
+
+    Start-Sleep -Seconds 2
+}
+
+if (-not $ready) {
+    throw 'PostgreSQL is not ready'
+}
 ```
 
 Wait until PostgreSQL accepts connections and `Invoke-RestMethod

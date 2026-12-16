@@ -1,0 +1,26 @@
+BEGIN
+SET
+SET
+DO
+CREATE VIEW
+COMMENT
+NOTICE:  T01 - Candidate count: PASS
+NOTICE:  T02 - Test and production view match: PASS
+NOTICE:  T03 - Advisory-only classification: PASS
+NOTICE:  T04 - Baseline counts preserved: PASS
+DO
+  candidate_type   | context_status | review_action | candidates 
+-------------------+----------------+---------------+------------
+ END_POINT         | SUPPORTED      | REVIEW_ONLY   |          6
+ INTERNAL_BOUNDARY | SUPPORTED      | REVIEW_ONLY   |          1
+ START_POINT       | SUPPORTED      | REVIEW_ONLY   |          5
+(3 rows)
+
+            result            
+------------------------------
+ DEPLOYMENT TESTS PASSED: 4/4
+(1 row)
+
+COMMIT
+Post-deployment fingerprints: 11/11 MATCH
+STEP 142.5-B: PASSED

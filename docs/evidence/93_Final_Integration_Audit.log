@@ -1,0 +1,186 @@
+﻿SQL Column Correction: PASSED
+transit Schema: PASSED
+transit_3nf_test_20261210_235823 Schema: PASSED
+
+=== INTEGRATION AUDIT: transit ===
+Metric | Actual | Expected | Status
+Raw GPS Records|365912|365912|PASS
+Status Records|55|55|PASS
+Micro-batches|1151|1151|PASS
+Audited Records|365912|365912|PASS
+Run Windows|11|11|PASS
+Missing Run Identity|0|0|PASS
+Reference Buses|2090|2090|PASS
+Reference Plans|57|57|PASS
+Reference Assignments|2090|2090|PASS
+Normalized Tables|11|11|PASS
+Companies|3|3|PASS
+Offices|22|22|PASS
+Carriers|15|15|PASS
+Normalized Buses|2090|2090|PASS
+Normalized Plans|57|57|PASS
+Normalized Assignments|2090|2090|PASS
+Operational Zones|36|36|PASS
+Zone Geometries|65|65|PASS
+Plan-Zone Links|285|285|PASS
+Missing Zone Links|1|1|PASS
+Accepted Records|358710|358710|PASS
+Rejected Records|7202|7202|PASS
+Rejection Reasons|11305|11305|PASS
+GPS Jump Rejections|726|726|PASS
+Record Reconciliation Difference|0|0|PASS
+Accepted-Rejected Overlap|0|0|PASS
+Unclassified Raw Records|0|0|PASS
+Unknown Silver Buses|0|0|PASS
+Invalid Silver Coordinates|0|0|PASS
+Invalid Device Time|0|0|PASS
+Missing Simulated Time|0|0|PASS
+Duplicate Device Time Groups|0|0|PASS
+Duplicate Simulated Time Groups|0|0|PASS
+MobilityDB Trajectories|19325|19325|PASS
+MobilityDB Sequences|23394|23394|PASS
+Stored Temporal Instants|358509|358509|PASS
+Zone Events|42329|42329|PASS
+Invalid Zone Durations|0|0|PASS
+Zero-Dwell Visits|638|638|PASS
+Bus Speed Rows|19325|19325|PASS
+Plan Speed Rows|57|57|PASS
+Unvalidated Project Constraints|0|0|PASS
+Valid Silver Indexes|4|4|PASS
+Approved Spatial GiST Index|1|1|PASS
+Valid Trajectory GiST Index|1|1|PASS
+Passed: 45 / 45
+Failed: 0
+Database Checks: PASSED
+
+=== INTEGRATION AUDIT: transit_3nf_test_20261210_235823 ===
+Metric | Actual | Expected | Status
+Raw GPS Records|365912|365912|PASS
+Status Records|55|55|PASS
+Micro-batches|1151|1151|PASS
+Audited Records|365912|365912|PASS
+Run Windows|11|11|PASS
+Missing Run Identity|0|0|PASS
+Reference Buses|2090|2090|PASS
+Reference Plans|57|57|PASS
+Reference Assignments|2090|2090|PASS
+Normalized Tables|11|11|PASS
+Companies|3|3|PASS
+Offices|22|22|PASS
+Carriers|15|15|PASS
+Normalized Buses|2090|2090|PASS
+Normalized Plans|57|57|PASS
+Normalized Assignments|2090|2090|PASS
+Operational Zones|36|36|PASS
+Zone Geometries|65|65|PASS
+Plan-Zone Links|285|285|PASS
+Missing Zone Links|1|1|PASS
+Accepted Records|358710|358710|PASS
+Rejected Records|7202|7202|PASS
+Rejection Reasons|11305|11305|PASS
+GPS Jump Rejections|726|726|PASS
+Record Reconciliation Difference|0|0|PASS
+Accepted-Rejected Overlap|0|0|PASS
+Unclassified Raw Records|0|0|PASS
+Unknown Silver Buses|0|0|PASS
+Invalid Silver Coordinates|0|0|PASS
+Invalid Device Time|0|0|PASS
+Missing Simulated Time|0|0|PASS
+Duplicate Device Time Groups|0|0|PASS
+Duplicate Simulated Time Groups|0|0|PASS
+MobilityDB Trajectories|19325|19325|PASS
+MobilityDB Sequences|23394|23394|PASS
+Stored Temporal Instants|358509|358509|PASS
+Zone Events|42329|42329|PASS
+Invalid Zone Durations|0|0|PASS
+Zero-Dwell Visits|638|638|PASS
+Bus Speed Rows|19325|19325|PASS
+Plan Speed Rows|57|57|PASS
+Unvalidated Project Constraints|0|0|PASS
+Valid Silver Indexes|3|3|PASS
+Approved Spatial GiST Index|0|0|PASS
+Valid Trajectory GiST Index|1|1|PASS
+Passed: 45 / 45
+Failed: 0
+Database Checks: PASSED
+
+=== SOURCE DATA PRESERVATION ===
+
+TABLE: raw.position
+MAIN: 365912|b54ee3df0a7e6beaf05b4eb5fb6d2101
+TEST: 365912|b54ee3df0a7e6beaf05b4eb5fb6d2101
+Source Fingerprint: PASSED
+
+TABLE: raw.sim_status
+MAIN: 55|4a42cbdfcebc483cca91cb3060ad2b2b
+TEST: 55|4a42cbdfcebc483cca91cb3060ad2b2b
+Source Fingerprint: PASSED
+
+TABLE: raw.load_audit
+MAIN: 1151|9fb3b5ad193da934e48306872addc88c
+TEST: 1151|9fb3b5ad193da934e48306872addc88c
+Source Fingerprint: PASSED
+
+TABLE: ref.buses
+MAIN: 2090|97cb2ef1d0c0de42e3491b78ba20a314
+TEST: 2090|97cb2ef1d0c0de42e3491b78ba20a314
+Source Fingerprint: PASSED
+
+TABLE: ref.plans
+MAIN: 57|9c3fa43ec3d46d0d4db6a21e79a9f70f
+TEST: 57|9c3fa43ec3d46d0d4db6a21e79a9f70f
+Source Fingerprint: PASSED
+
+TABLE: ref.bus_plan
+MAIN: 2090|e6fb50b928369cbdfa36c2ee08fce476
+TEST: 2090|e6fb50b928369cbdfa36c2ee08fce476
+Source Fingerprint: PASSED
+
+=== DERIVED DATA EQUIVALENCE ===
+
+Clean GPS Data
+MAIN: 358710|6ecbd9faefad3e4c3a1ae81df72d0f82
+TEST: 358710|6ecbd9faefad3e4c3a1ae81df72d0f82
+Derived Fingerprint: PASSED
+
+Rejection Classification
+MAIN: 11305|64bd677d35f7e1ddee137aac9c73d555
+TEST: 11305|64bd677d35f7e1ddee137aac9c73d555
+Derived Fingerprint: PASSED
+
+MobilityDB Trajectories
+MAIN: 19325|b76a3f0428ab9a013d8bfd13d2fb78a9
+TEST: 19325|b76a3f0428ab9a013d8bfd13d2fb78a9
+Derived Fingerprint: PASSED
+
+Zone Events
+MAIN: 42329|1ade90b42b22a175acc875e05d7afc7c
+TEST: 42329|1ade90b42b22a175acc875e05d7afc7c
+Derived Fingerprint: PASSED
+
+Bus Speed Analytics
+MAIN: 19325|2bad1957d98800ebbd8cfa43702e4611
+TEST: 19325|2bad1957d98800ebbd8cfa43702e4611
+Derived Fingerprint: PASSED
+
+Plan Speed Analytics
+MAIN: 57|5e080a70f47d394d91c2016b2fccd576
+TEST: 57|5e080a70f47d394d91c2016b2fccd576
+Derived Fingerprint: PASSED
+
+=== BENCHMARK EVIDENCE ===
+88_Q2A_Btree_Benchmark.log: PASSED
+89_Q2B_GiST_Benchmark.log: PASSED
+90_Q2C_Speed_Filter_Benchmark.log: PASSED
+91_Index_Deployment_Preflight.log: PASSED
+92_Main_Index_Deployment.log: PASSED
+
+=== FINAL INTEGRATION SUMMARY ===
+Main Database Checks: 45/45 PASSED
+Test Database Checks: 45/45 PASSED
+Source Fingerprints: 6/6 PASSED
+Derived Fingerprints: 6/6 PASSED
+Benchmark Evidence Files: 5/5 PASSED
+Total Integration Checks: 107/107 PASSED
+
+FINAL LOCAL INTEGRATION AUDIT: PASSED

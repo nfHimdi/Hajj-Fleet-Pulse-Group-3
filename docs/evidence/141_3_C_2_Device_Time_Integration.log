@@ -1,0 +1,14 @@
+[PASS] T01 - Isolated empty database
+[PASS] T02 - Run history persisted
+[PASS] T03 - Initial device-time assignment
+[PASS] T04 - Initial server-time assignment
+[PASS] T05 - Late run discovery and reconciliation
+[PASS] T06 - Legacy record preserved
+[PASS] T07 - Python and SQL assignments agree
+[PASS] T08 - Original JSON payload preserved
+[PASS] T09 - COPY and audit reconciliation
+[PASS] T10 - Original database counts preserved
+
+TESTS PASSED: 10/10
+Original database: (153783, 149167, 4616, 2039)
+STEP 141.3-C.2: PASSED

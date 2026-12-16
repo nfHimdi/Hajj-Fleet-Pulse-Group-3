@@ -1,0 +1,18 @@
+BEGIN
+ position_id |  b_id  |  candidate_type   | in_kmh | out_kmh | in_gap | out_gap | context_status | evaluation  | total_candidates | known_matches | additional_candidates 
+-------------+--------+-------------------+--------+---------+--------+---------+----------------+-------------+------------------+---------------+-----------------------
+         267 | 100159 | START_POINT       |        |  351.53 |        |   50.00 | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+         345 | 100080 | START_POINT       |        |  395.39 |        |   50.00 | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+         669 | 100057 | START_POINT       |        |  314.17 |        |   60.00 | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+        4386 | 100755 | START_POINT       |        |  605.03 |        |   30.01 | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+       16270 | 101537 | START_POINT       |        |  256.52 |        |   59.99 | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      103475 | 100177 | INTERNAL_BOUNDARY | 226.63 |  118.86 |  80.00 |  149.99 | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      124043 | 102972 | END_POINT         | 352.30 |         |  49.98 |         | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      125817 | 103103 | END_POINT         | 176.17 |         |  80.00 |         | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      137419 | 102071 | END_POINT         | 409.66 |         |  50.02 |         | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      143848 | 101541 | END_POINT         | 653.00 |         |  29.98 |         | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      149636 | 100258 | END_POINT         | 637.55 |         |  29.99 |         | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+      153000 | 100765 | END_POINT         | 267.72 |         |  69.98 |         | SUPPORTED      | KNOWN_MATCH |               12 |            12 |                     0
+(12 rows)
+
+ROLLBACK

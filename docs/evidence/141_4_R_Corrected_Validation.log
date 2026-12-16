@@ -1,0 +1,20 @@
+BEGIN
+NOTICE:  T01 - Record classification: PASS
+NOTICE:  T02 - Expected simulated times: PASS
+NOTICE:  T03 - Simulated time formula: PASS
+NOTICE:  T04 - Exact rejection reasons: PASS
+DO
+NOTICE:  T05 - Exclusive classification: PASS
+ b_id | run_no | run_window_start |   dt   | speed_factor | sim_ms 
+------+--------+------------------+--------+--------------+--------
+  102 |      6 |           200000 | 240000 |           10 | 600000
+  103 |      6 |           200000 | 200000 |           10 | 200000
+  106 |      6 |           300000 | 320000 |           10 | 500000
+(3 rows)
+
+      result       
+-------------------
+ TESTS PASSED: 5/5
+(1 row)
+
+ROLLBACK

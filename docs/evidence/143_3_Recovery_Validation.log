@@ -1,0 +1,19 @@
+﻿STEP 143.3 - RECOVERY FINGERPRINT VALIDATION
+Timestamp: 2026-12-16T19:52:04.1925489+03:00
+Source: transit_local_full
+Recovery: transit_recovery_143_20261216_195031
+
+[PASS] raw.position
+[PASS] raw.sim_status
+[PASS] raw.load_audit
+[PASS] silver.position
+[PASS] dq.rejected_position
+[PASS] dq.summary
+[PASS] silver.trajectory_segment_point
+[PASS] mob.bus_run
+[PASS] mob.zone_event
+[PASS] mob.bus_speed
+[PASS] mob.plan_speed
+[PASS] dq.gps_boundary_review
+RECOVERY FINGERPRINTS: 12/12 MATCH
+STEP 143.3: PASSED

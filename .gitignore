@@ -1,0 +1,18 @@
+logs/
+faults.jsonl
+.env
+__pycache__/
+.venv/
+*.pyc
+.env.*
+!.env.example
+backup/
+*.dump
+*.pem
+*.key
+submission/
+
+# Submission backup - validated December 16
+!/backup/
+/backup/*
+!/backup/Hajj_Fleet_Pulse_Group3_Final_20261216_194857.dump

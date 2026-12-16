@@ -1,0 +1,13 @@
+﻿STEP 143.2 - DATABASE RECOVERY TEST
+Timestamp: 2026-12-16T19:50:35.1836950+03:00
+Backup: Hajj_Fleet_Pulse_Group3_Final_20261216_194857.dump
+SHA256: e938240f91087007599b4c1d7b832cb88fa927ea581b0af91b22b6e86f917780
+Recovery database: transit_recovery_143_20261216_195031
+[PASS] Local backup integrity
+[PASS] Transferred backup integrity
+[PASS] Full database restore
+transit_local_full : 153783|149167|4616|2039|16014|57|12 : PASS
+transit_recovery_143_20261216_195031 : 153783|149167|4616|2039|16014|57|12 : PASS
+[PASS] All seven baseline counts
+[PASS] GPS advisory view recovered
+STEP 143.2: PASSED

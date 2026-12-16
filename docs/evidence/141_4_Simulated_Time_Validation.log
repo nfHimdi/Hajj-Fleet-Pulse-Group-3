@@ -1,0 +1,87 @@
+DO
+CREATE EXTENSION
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+BEGIN
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+COMMIT
+INSERT 0 1
+INSERT 0 1
+INSERT 0 9
+BEGIN
+SET
+LOCK TABLE
+LOCK TABLE
+DO
+SELECT 9
+INSERT 0 11
+INSERT 0 3
+DO
+NOTICE:  Exclusive classification: PASSED
+NOTICE:  Record reconciliation: PASSED
+         reason         | affected_records 
+------------------------+------------------
+ INVALID_SIMULATED_TIME |                3
+ INVALID_RUN_METADATA   |                2
+ LATE_ARRIVAL           |                2
+ MISSING_FIELDS         |                2
+ DEVICE_TIME_BEFORE_RUN |                1
+ FUTURE_DEVICE_TIME     |                1
+(6 rows)
+
+ raw_records | accepted_records | rejected_records | rejection_reasons | reconciliation_difference | acceptance_pct 
+-------------+------------------+------------------+-------------------+---------------------------+----------------
+           9 |                3 |                6 |                11 |                         0 |         33.333
+(1 row)
+
+COMMIT
+ b_id | run_no | run_window_start |   dt   | speed_factor | actual_sim_ms 
+------+--------+------------------+--------+--------------+---------------
+  102 |      6 |           200000 | 240000 |           10 |        600000
+  103 |      6 |           200000 | 200000 |           10 |        200000
+  106 |      6 |           300000 | 320000 |           10 |        500000
+(3 rows)
+
+ b_id |         reason         
+------+------------------------
+  101 | LATE_ARRIVAL
+  104 | INVALID_RUN_METADATA
+  104 | INVALID_SIMULATED_TIME
+  105 | INVALID_RUN_METADATA
+  105 | INVALID_SIMULATED_TIME
+  105 | MISSING_FIELDS
+  201 | DEVICE_TIME_BEFORE_RUN
+  201 | INVALID_SIMULATED_TIME
+  201 | LATE_ARRIVAL
+  202 | FUTURE_DEVICE_TIME
+  999 | MISSING_FIELDS
+(11 rows)
+
+ERROR:  Classification mismatch
+CONTEXT:  PL/pgSQL function inline_code_block line 7 at RAISE

@@ -1,0 +1,360 @@
+﻿BEGIN
+ database_name 
+---------------
+ transit
+(1 row)
+
+ table_schema |        table_name        | table_type 
+--------------+--------------------------+------------
+ dq           | rejected_position        | BASE TABLE
+ dq           | summary                  | VIEW
+ mob          | bus_run                  | BASE TABLE
+ mob          | bus_speed                | VIEW
+ mob          | plan_speed               | VIEW
+ mob          | zone_event               | BASE TABLE
+ raw          | load_audit               | BASE TABLE
+ raw          | position                 | BASE TABLE
+ raw          | position_run_candidates  | VIEW
+ raw          | run_window               | VIEW
+ raw          | sim_status               | BASE TABLE
+ ref          | bus_plan                 | BASE TABLE
+ ref          | buses                    | BASE TABLE
+ ref          | plans                    | BASE TABLE
+ ref_norm     | bus                      | BASE TABLE
+ ref_norm     | bus_plan                 | BASE TABLE
+ ref_norm     | carrier                  | BASE TABLE
+ ref_norm     | company                  | BASE TABLE
+ ref_norm     | office                   | BASE TABLE
+ ref_norm     | plan                     | BASE TABLE
+ ref_norm     | plan_type                | BASE TABLE
+ ref_norm     | plan_zone                | BASE TABLE
+ ref_norm     | transport_type           | BASE TABLE
+ ref_norm     | zone                     | BASE TABLE
+ ref_norm     | zone_geometry            | BASE TABLE
+ silver       | gps_segment_point        | VIEW
+ silver       | position                 | BASE TABLE
+ silver       | position_edge            | VIEW
+ silver       | trajectory_segment_point | VIEW
+(29 rows)
+
+ table_schema |        table_name        | ordinal_position |      column_name      |          data_type          | is_nullable 
+--------------+--------------------------+------------------+-----------------------+-----------------------------+-------------
+ dq           | rejected_position        |                1 | position_id           | bigint                      | NO
+ dq           | rejected_position        |                2 | reason                | text                        | NO
+ dq           | rejected_position        |                3 | rejected_at           | timestamp with time zone    | NO
+ dq           | summary                  |                1 | hour_utc              | timestamp with time zone    | YES
+ dq           | summary                  |                2 | reason                | text                        | YES
+ dq           | summary                  |                3 | affected_records      | bigint                      | YES
+ dq           | summary                  |                4 | fallback_records      | bigint                      | YES
+ mob          | bus_run                  |                1 | b_id                  | bigint                      | NO
+ mob          | bus_run                  |                2 | run_no                | integer                     | NO
+ mob          | bus_run                  |                3 | run_window_start      | bigint                      | NO
+ mob          | bus_run                  |                4 | traj                  | tgeompoint                  | NO
+ mob          | bus_run                  |                5 | point_count           | bigint                      | NO
+ mob          | bus_run                  |                6 | segment_count         | integer                     | NO
+ mob          | bus_run                  |                7 | first_ts              | timestamp with time zone    | NO
+ mob          | bus_run                  |                8 | last_ts               | timestamp with time zone    | NO
+ mob          | bus_speed                |                1 | b_id                  | bigint                      | YES
+ mob          | bus_speed                |                2 | run_no                | integer                     | YES
+ mob          | bus_speed                |                3 | run_window_start      | bigint                      | YES
+ mob          | bus_speed                |                4 | plan_id               | uuid                        | YES
+ mob          | bus_speed                |                5 | point_count           | bigint                      | YES
+ mob          | bus_speed                |                6 | segment_count         | integer                     | YES
+ mob          | bus_speed                |                7 | first_ts              | timestamp with time zone    | YES
+ mob          | bus_speed                |                8 | last_ts               | timestamp with time zone    | YES
+ mob          | bus_speed                |                9 | distance_m            | double precision            | YES
+ mob          | bus_speed                |               10 | distance_km           | double precision            | YES
+ mob          | bus_speed                |               11 | observed_seconds      | numeric                     | YES
+ mob          | bus_speed                |               12 | elapsed_seconds       | numeric                     | YES
+ mob          | bus_speed                |               13 | excluded_gap_seconds  | numeric                     | YES
+ mob          | bus_speed                |               14 | avg_kmh               | double precision            | YES
+ mob          | bus_speed                |               15 | speed_status          | text                        | YES
+ mob          | plan_speed               |                1 | plan_id               | uuid                        | YES
+ mob          | plan_speed               |                2 | bus_runs              | bigint                      | YES
+ mob          | plan_speed               |                3 | unique_buses          | bigint                      | YES
+ mob          | plan_speed               |                4 | measurable_bus_runs   | bigint                      | YES
+ mob          | plan_speed               |                5 | insufficient_duration | bigint                      | YES
+ mob          | plan_speed               |                6 | distance_m            | double precision            | YES
+ mob          | plan_speed               |                7 | distance_km           | double precision            | YES
+ mob          | plan_speed               |                8 | observed_seconds      | numeric                     | YES
+ mob          | plan_speed               |                9 | excluded_gap_seconds  | numeric                     | YES
+ mob          | plan_speed               |               10 | mean_bus_run_kmh      | double precision            | YES
+ mob          | plan_speed               |               11 | weighted_kmh          | double precision            | YES
+ mob          | zone_event               |                1 | b_id                  | bigint                      | NO
+ mob          | zone_event               |                2 | run_no                | integer                     | NO
+ mob          | zone_event               |                3 | run_window_start      | bigint                      | NO
+ mob          | zone_event               |                4 | plan_id               | uuid                        | NO
+ mob          | zone_event               |                5 | zone_id               | bigint                      | NO
+ mob          | zone_event               |                6 | role                  | text                        | NO
+ mob          | zone_event               |                7 | visit_no              | bigint                      | NO
+ mob          | zone_event               |                8 | inside_period         | tstzspan                    | NO
+ mob          | zone_event               |                9 | enter_ts              | timestamp with time zone    | NO
+ mob          | zone_event               |               10 | exit_ts               | timestamp with time zone    | NO
+ mob          | zone_event               |               11 | dwell_seconds         | numeric                     | NO
+ mob          | zone_event               |               12 | start_on_boundary     | boolean                     | NO
+ mob          | zone_event               |               13 | end_on_boundary       | boolean                     | NO
+ raw          | load_audit               |                1 | batch_id              | bigint                      | NO
+ raw          | load_audit               |                2 | batch_time            | timestamp with time zone    | NO
+ raw          | load_audit               |                3 | rows_inserted         | integer                     | NO
+ raw          | load_audit               |                4 | first_st              | bigint                      | YES
+ raw          | load_audit               |                5 | last_st               | bigint                      | YES
+ raw          | position                 |                1 | position_id           | bigint                      | NO
+ raw          | position                 |                2 | b_id                  | bigint                      | YES
+ raw          | position                 |                3 | st                    | bigint                      | YES
+ raw          | position                 |                4 | dt                    | bigint                      | YES
+ raw          | position                 |                5 | lt                    | double precision            | YES
+ raw          | position                 |                6 | ln                    | double precision            | YES
+ raw          | position                 |                7 | sp                    | real                        | YES
+ raw          | position                 |                8 | ang                   | smallint                    | YES
+ raw          | position                 |                9 | run_no                | integer                     | YES
+ raw          | position                 |               10 | payload               | jsonb                       | NO
+ raw          | position                 |               11 | ingested_at           | timestamp with time zone    | NO
+ raw          | position                 |               12 | run_window_start      | bigint                      | YES
+ raw          | position                 |               13 | run_assignment_clock  | text                        | YES
+ raw          | position_run_candidates  |                1 | position_id           | bigint                      | YES
+ raw          | position_run_candidates  |                2 | b_id                  | bigint                      | YES
+ raw          | position_run_candidates  |                3 | st                    | bigint                      | YES
+ raw          | position_run_candidates  |                4 | dt                    | bigint                      | YES
+ raw          | position_run_candidates  |                5 | run_no                | integer                     | YES
+ raw          | position_run_candidates  |                6 | run_window_start      | bigint                      | YES
+ raw          | position_run_candidates  |                7 | run_assignment_clock  | text                        | YES
+ raw          | position_run_candidates  |                8 | dt_run_no             | integer                     | YES
+ raw          | position_run_candidates  |                9 | dt_window_start       | bigint                      | YES
+ raw          | position_run_candidates  |               10 | st_run_no             | integer                     | YES
+ raw          | position_run_candidates  |               11 | st_window_start       | bigint                      | YES
+ raw          | position_run_candidates  |               12 | clock_disagreement    | boolean                     | YES
+ raw          | run_window               |                1 | window_start          | bigint                      | YES
+ raw          | run_window               |                2 | run_no                | integer                     | YES
+ raw          | run_window               |                3 | speed_factor          | double precision            | YES
+ raw          | sim_status               |                1 | status_id             | bigint                      | NO
+ raw          | sim_status               |                2 | run_no                | integer                     | YES
+ raw          | sim_status               |                3 | window_start          | bigint                      | YES
+ raw          | sim_status               |                4 | window_end            | bigint                      | YES
+ raw          | sim_status               |                5 | speed_factor          | double precision            | YES
+ raw          | sim_status               |                6 | active_buses          | integer                     | YES
+ raw          | sim_status               |                7 | run_buses             | integer                     | YES
+ raw          | sim_status               |                8 | reports_sent          | bigint                      | YES
+ raw          | sim_status               |                9 | running               | boolean                     | YES
+ raw          | sim_status               |               10 | finished              | boolean                     | YES
+ raw          | sim_status               |               11 | payload               | jsonb                       | NO
+ raw          | sim_status               |               12 | polled_at             | timestamp with time zone    | NO
+ ref          | bus_plan                 |                1 | b_id                  | bigint                      | NO
+ ref          | bus_plan                 |                2 | plan_id               | uuid                        | NO
+ ref          | bus_plan                 |                3 | synthetic             | boolean                     | NO
+ ref          | buses                    |                1 | service_company       | text                        | NO
+ ref          | buses                    |                2 | bus_id                | bigint                      | NO
+ ref          | buses                    |                3 | carrier_code          | text                        | NO
+ ref          | buses                    |                4 | carrier_name_en       | text                        | NO
+ ref          | buses                    |                5 | plate                 | text                        | NO
+ ref          | buses                    |                6 | category              | text                        | YES
+ ref          | buses                    |                7 | seats                 | integer                     | YES
+ ref          | plans                    |                1 | plan_id               | uuid                        | NO
+ ref          | plans                    |                2 | owner_company_name    | text                        | NO
+ ref          | plans                    |                3 | owner_office_number   | text                        | NO
+ ref          | plans                    |                4 | plan_type_name        | text                        | NO
+ ref          | plans                    |                5 | period                | text                        | YES
+ ref          | plans                    |                6 | transport_type_name   | text                        | YES
+ ref          | plans                    |                7 | number_of_buses       | integer                     | YES
+ ref          | plans                    |                8 | allocated_haj         | integer                     | YES
+ ref          | plans                    |                9 | timing_start_at       | time without time zone      | YES
+ ref          | plans                    |               10 | timing_start_at_hijri | integer                     | YES
+ ref          | plans                    |               11 | timing_end_at         | time without time zone      | YES
+ ref          | plans                    |               12 | timing_end_at_hijri   | integer                     | YES
+ ref          | plans                    |               13 | get_parking_name      | text                        | YES
+ ref          | plans                    |               14 | get_parking_geom      | geometry                    | YES
+ ref          | plans                    |               15 | set_parking_name      | text                        | YES
+ ref          | plans                    |               16 | set_parking_geom      | geometry                    | YES
+ ref          | plans                    |               17 | start_point_name      | text                        | YES
+ ref          | plans                    |               18 | start_point_geom      | geometry                    | YES
+ ref          | plans                    |               19 | entrance_name         | text                        | YES
+ ref          | plans                    |               20 | entrance_point_geom   | geometry                    | YES
+ ref          | plans                    |               21 | entrance_polygon      | geometry                    | YES
+ ref          | plans                    |               22 | end_point_name        | text                        | YES
+ ref          | plans                    |               23 | end_geom              | geometry                    | YES
+ ref          | plans                    |               24 | path_geom             | geometry                    | YES
+ ref          | plans                    |               25 | internal_path         | geometry                    | YES
+ ref          | plans                    |               26 | updated_at            | timestamp without time zone | YES
+ ref_norm     | bus                      |                1 | bus_id                | bigint                      | NO
+ ref_norm     | bus                      |                2 | carrier_code          | text                        | NO
+ ref_norm     | bus                      |                3 | plate                 | text                        | NO
+ ref_norm     | bus                      |                4 | category              | text                        | YES
+ ref_norm     | bus                      |                5 | seats                 | integer                     | YES
+ ref_norm     | bus_plan                 |                1 | b_id                  | bigint                      | NO
+ ref_norm     | bus_plan                 |                2 | plan_id               | uuid                        | NO
+ ref_norm     | bus_plan                 |                3 | synthetic             | boolean                     | NO
+ ref_norm     | carrier                  |                1 | carrier_code          | text                        | NO
+ ref_norm     | carrier                  |                2 | carrier_name_en       | text                        | NO
+ ref_norm     | carrier                  |                3 | company_id            | bigint                      | NO
+ ref_norm     | company                  |                1 | company_id            | bigint                      | NO
+ ref_norm     | company                  |                2 | company_name          | text                        | NO
+ ref_norm     | office                   |                1 | office_id             | bigint                      | NO
+ ref_norm     | office                   |                2 | company_id            | bigint                      | NO
+ ref_norm     | office                   |                3 | office_number         | text                        | NO
+ ref_norm     | plan                     |                1 | plan_id               | uuid                        | NO
+ ref_norm     | plan                     |                2 | office_id             | bigint                      | NO
+ ref_norm     | plan                     |                3 | plan_type_id          | bigint                      | NO
+ ref_norm     | plan                     |                4 | transport_type_id     | bigint                      | YES
+ ref_norm     | plan                     |                5 | period                | text                        | YES
+ ref_norm     | plan                     |                6 | number_of_buses       | integer                     | YES
+ ref_norm     | plan                     |                7 | allocated_haj         | integer                     | YES
+ ref_norm     | plan                     |                8 | timing_start_at       | time without time zone      | YES
+ ref_norm     | plan                     |                9 | timing_start_at_hijri | integer                     | YES
+ ref_norm     | plan                     |               10 | timing_end_at         | time without time zone      | YES
+ ref_norm     | plan                     |               11 | timing_end_at_hijri   | integer                     | YES
+ ref_norm     | plan                     |               12 | path_geom             | geometry                    | YES
+ ref_norm     | plan                     |               13 | internal_path         | geometry                    | YES
+ ref_norm     | plan                     |               14 | updated_at            | timestamp without time zone | YES
+ ref_norm     | plan_type                |                1 | plan_type_id          | bigint                      | NO
+ ref_norm     | plan_type                |                2 | plan_type_name        | text                        | NO
+ ref_norm     | plan_zone                |                1 | plan_id               | uuid                        | NO
+ ref_norm     | plan_zone                |                2 | role                  | text                        | NO
+ ref_norm     | plan_zone                |                3 | zone_id               | bigint                      | YES
+ ref_norm     | plan_zone                |                4 | source_zone_name      | text                        | YES
+ ref_norm     | transport_type           |                1 | transport_type_id     | bigint                      | NO
+ ref_norm     | transport_type           |                2 | transport_type_name   | text                        | NO
+ ref_norm     | zone                     |                1 | zone_id               | bigint                      | NO
+ ref_norm     | zone                     |                2 | geometry_id           | bigint                      | NO
+ ref_norm     | zone                     |                3 | key_point_id          | bigint                      | YES
+ ref_norm     | zone                     |                4 | geom_utm              | geometry                    | NO
+ ref_norm     | zone_geometry            |                1 | geometry_id           | bigint                      | NO
+ ref_norm     | zone_geometry            |                2 | geom                  | geometry                    | NO
+ silver       | gps_segment_point        |                1 | position_id           | bigint                      | YES
+ silver       | gps_segment_point        |                2 | b_id                  | bigint                      | YES
+ silver       | gps_segment_point        |                3 | run_no                | integer                     | YES
+ silver       | gps_segment_point        |                4 | run_window_start      | bigint                      | YES
+ silver       | gps_segment_point        |                5 | st                    | bigint                      | YES
+ silver       | gps_segment_point        |                6 | dt                    | bigint                      | YES
+ silver       | gps_segment_point        |                7 | speed_factor          | double precision            | YES
+ silver       | gps_segment_point        |                8 | sim_ts                | timestamp with time zone    | YES
+ silver       | gps_segment_point        |                9 | geom                  | geometry                    | YES
+ silver       | gps_segment_point        |               10 | sp                    | real                        | YES
+ silver       | gps_segment_point        |               11 | ang                   | smallint                    | YES
+ silver       | gps_segment_point        |               12 | cleaned_at            | timestamp with time zone    | YES
+ silver       | gps_segment_point        |               13 | prev_position_id      | bigint                      | YES
+ silver       | gps_segment_point        |               14 | prev_geom             | geometry                    | YES
+ silver       | gps_segment_point        |               15 | prev_ts               | timestamp with time zone    | YES
+ silver       | gps_segment_point        |               16 | delta_seconds         | numeric                     | YES
+ silver       | gps_segment_point        |               17 | distance_m            | double precision            | YES
+ silver       | gps_segment_point        |               18 | calculated_kmh        | double precision            | YES
+ silver       | gps_segment_point        |               19 | edge_status           | text                        | YES
+ silver       | gps_segment_point        |               20 | gps_segment_no        | bigint                      | YES
+ silver       | position                 |                1 | position_id           | bigint                      | NO
+ silver       | position                 |                2 | b_id                  | bigint                      | NO
+ silver       | position                 |                3 | run_no                | integer                     | NO
+ silver       | position                 |                4 | run_window_start      | bigint                      | NO
+ silver       | position                 |                5 | st                    | bigint                      | NO
+ silver       | position                 |                6 | dt                    | bigint                      | NO
+ silver       | position                 |                7 | speed_factor          | double precision            | NO
+ silver       | position                 |                8 | sim_ts                | timestamp with time zone    | NO
+ silver       | position                 |                9 | geom                  | geometry                    | NO
+ silver       | position                 |               10 | sp                    | real                        | NO
+ silver       | position                 |               11 | ang                   | smallint                    | NO
+ silver       | position                 |               12 | cleaned_at            | timestamp with time zone    | NO
+ silver       | position_edge            |                1 | position_id           | bigint                      | YES
+ silver       | position_edge            |                2 | b_id                  | bigint                      | YES
+ silver       | position_edge            |                3 | run_no                | integer                     | YES
+ silver       | position_edge            |                4 | run_window_start      | bigint                      | YES
+ silver       | position_edge            |                5 | st                    | bigint                      | YES
+ silver       | position_edge            |                6 | dt                    | bigint                      | YES
+ silver       | position_edge            |                7 | speed_factor          | double precision            | YES
+ silver       | position_edge            |                8 | sim_ts                | timestamp with time zone    | YES
+ silver       | position_edge            |                9 | geom                  | geometry                    | YES
+ silver       | position_edge            |               10 | sp                    | real                        | YES
+ silver       | position_edge            |               11 | ang                   | smallint                    | YES
+ silver       | position_edge            |               12 | cleaned_at            | timestamp with time zone    | YES
+ silver       | position_edge            |               13 | prev_position_id      | bigint                      | YES
+ silver       | position_edge            |               14 | prev_geom             | geometry                    | YES
+ silver       | position_edge            |               15 | prev_ts               | timestamp with time zone    | YES
+ silver       | position_edge            |               16 | delta_seconds         | numeric                     | YES
+ silver       | position_edge            |               17 | distance_m            | double precision            | YES
+ silver       | position_edge            |               18 | calculated_kmh        | double precision            | YES
+ silver       | position_edge            |               19 | edge_status           | text                        | YES
+ silver       | trajectory_segment_point |                1 | position_id           | bigint                      | YES
+ silver       | trajectory_segment_point |                2 | b_id                  | bigint                      | YES
+ silver       | trajectory_segment_point |                3 | run_no                | integer                     | YES
+ silver       | trajectory_segment_point |                4 | run_window_start      | bigint                      | YES
+ silver       | trajectory_segment_point |                5 | st                    | bigint                      | YES
+ silver       | trajectory_segment_point |                6 | dt                    | bigint                      | YES
+ silver       | trajectory_segment_point |                7 | speed_factor          | double precision            | YES
+ silver       | trajectory_segment_point |                8 | sim_ts                | timestamp with time zone    | YES
+ silver       | trajectory_segment_point |                9 | geom                  | geometry                    | YES
+ silver       | trajectory_segment_point |               10 | sp                    | real                        | YES
+ silver       | trajectory_segment_point |               11 | ang                   | smallint                    | YES
+ silver       | trajectory_segment_point |               12 | cleaned_at            | timestamp with time zone    | YES
+ silver       | trajectory_segment_point |               13 | prev_position_id      | bigint                      | YES
+ silver       | trajectory_segment_point |               14 | prev_geom             | geometry                    | YES
+ silver       | trajectory_segment_point |               15 | prev_ts               | timestamp with time zone    | YES
+ silver       | trajectory_segment_point |               16 | delta_seconds         | numeric                     | YES
+ silver       | trajectory_segment_point |               17 | distance_m            | double precision            | YES
+ silver       | trajectory_segment_point |               18 | calculated_kmh        | double precision            | YES
+ silver       | trajectory_segment_point |               19 | edge_status           | text                        | YES
+ silver       | trajectory_segment_point |               20 | segment_reason        | text                        | YES
+ silver       | trajectory_segment_point |               21 | trajectory_segment_no | bigint                      | YES
+(251 rows)
+
+ schema_name |    table_name     |               constraint_name                | constraint_type |                                             definition                                              
+-------------+-------------------+----------------------------------------------+-----------------+-----------------------------------------------------------------------------------------------------
+ dq          | rejected_position | rejected_position_position_id_fkey           | FOREIGN KEY     | FOREIGN KEY (position_id) REFERENCES raw."position"(position_id)
+ dq          | rejected_position | rejected_position_pkey                       | PRIMARY KEY     | PRIMARY KEY (position_id, reason)
+ mob         | bus_run           | bus_run_b_id_fkey                            | FOREIGN KEY     | FOREIGN KEY (b_id) REFERENCES ref_norm.bus(bus_id)
+ mob         | bus_run           | bus_run_pkey                                 | PRIMARY KEY     | PRIMARY KEY (run_no, run_window_start, b_id)
+ mob         | zone_event        | zone_event_plan_id_role_fkey                 | FOREIGN KEY     | FOREIGN KEY (plan_id, role) REFERENCES ref_norm.plan_zone(plan_id, role)
+ mob         | zone_event        | zone_event_zone_id_fkey                      | FOREIGN KEY     | FOREIGN KEY (zone_id) REFERENCES ref_norm.zone(zone_id)
+ mob         | zone_event        | zone_event_run_no_run_window_start_b_id_fkey | FOREIGN KEY     | FOREIGN KEY (run_no, run_window_start, b_id) REFERENCES mob.bus_run(run_no, run_window_start, b_id)
+ mob         | zone_event        | zone_event_pkey                              | PRIMARY KEY     | PRIMARY KEY (run_no, run_window_start, b_id, role, visit_no)
+ raw         | load_audit        | load_audit_pkey                              | PRIMARY KEY     | PRIMARY KEY (batch_id)
+ raw         | position          | position_pkey                                | PRIMARY KEY     | PRIMARY KEY (position_id)
+ raw         | sim_status        | sim_status_pkey                              | PRIMARY KEY     | PRIMARY KEY (status_id)
+ ref         | bus_plan          | bus_plan_plan_id_fkey                        | FOREIGN KEY     | FOREIGN KEY (plan_id) REFERENCES ref.plans(plan_id)
+ ref         | bus_plan          | bus_plan_b_id_fkey                           | FOREIGN KEY     | FOREIGN KEY (b_id) REFERENCES ref.buses(bus_id)
+ ref         | bus_plan          | bus_plan_pkey                                | PRIMARY KEY     | PRIMARY KEY (b_id)
+ ref         | buses             | buses_pkey                                   | PRIMARY KEY     | PRIMARY KEY (bus_id)
+ ref         | buses             | buses_plate_key                              | UNIQUE          | UNIQUE (plate)
+ ref         | plans             | plans_pkey                                   | PRIMARY KEY     | PRIMARY KEY (plan_id)
+ ref_norm    | bus               | bus_carrier_code_fkey                        | FOREIGN KEY     | FOREIGN KEY (carrier_code) REFERENCES ref_norm.carrier(carrier_code)
+ ref_norm    | bus               | bus_pkey                                     | PRIMARY KEY     | PRIMARY KEY (bus_id)
+ ref_norm    | bus               | bus_plate_key                                | UNIQUE          | UNIQUE (plate)
+ ref_norm    | bus_plan          | bus_plan_b_id_fkey                           | FOREIGN KEY     | FOREIGN KEY (b_id) REFERENCES ref_norm.bus(bus_id)
+ ref_norm    | bus_plan          | bus_plan_plan_id_fkey                        | FOREIGN KEY     | FOREIGN KEY (plan_id) REFERENCES ref_norm.plan(plan_id)
+ ref_norm    | bus_plan          | bus_plan_pkey                                | PRIMARY KEY     | PRIMARY KEY (b_id)
+ ref_norm    | carrier           | carrier_company_id_fkey                      | FOREIGN KEY     | FOREIGN KEY (company_id) REFERENCES ref_norm.company(company_id)
+ ref_norm    | carrier           | carrier_pkey                                 | PRIMARY KEY     | PRIMARY KEY (carrier_code)
+ ref_norm    | company           | company_pkey                                 | PRIMARY KEY     | PRIMARY KEY (company_id)
+ ref_norm    | company           | company_company_name_key                     | UNIQUE          | UNIQUE (company_name)
+ ref_norm    | office            | office_company_id_fkey                       | FOREIGN KEY     | FOREIGN KEY (company_id) REFERENCES ref_norm.company(company_id)
+ ref_norm    | office            | office_pkey                                  | PRIMARY KEY     | PRIMARY KEY (office_id)
+ ref_norm    | office            | office_company_id_office_number_key          | UNIQUE          | UNIQUE (company_id, office_number)
+ ref_norm    | plan              | plan_office_id_fkey                          | FOREIGN KEY     | FOREIGN KEY (office_id) REFERENCES ref_norm.office(office_id)
+ ref_norm    | plan              | plan_transport_type_id_fkey                  | FOREIGN KEY     | FOREIGN KEY (transport_type_id) REFERENCES ref_norm.transport_type(transport_type_id)
+ ref_norm    | plan              | plan_plan_type_id_fkey                       | FOREIGN KEY     | FOREIGN KEY (plan_type_id) REFERENCES ref_norm.plan_type(plan_type_id)
+ ref_norm    | plan              | plan_pkey                                    | PRIMARY KEY     | PRIMARY KEY (plan_id)
+ ref_norm    | plan_type         | plan_type_pkey                               | PRIMARY KEY     | PRIMARY KEY (plan_type_id)
+ ref_norm    | plan_type         | plan_type_plan_type_name_key                 | UNIQUE          | UNIQUE (plan_type_name)
+ ref_norm    | plan_zone         | plan_zone_plan_id_fkey                       | FOREIGN KEY     | FOREIGN KEY (plan_id) REFERENCES ref_norm.plan(plan_id)
+ ref_norm    | plan_zone         | plan_zone_zone_id_fkey                       | FOREIGN KEY     | FOREIGN KEY (zone_id) REFERENCES ref_norm.zone(zone_id)
+ ref_norm    | plan_zone         | plan_zone_pkey                               | PRIMARY KEY     | PRIMARY KEY (plan_id, role)
+ ref_norm    | transport_type    | transport_type_pkey                          | PRIMARY KEY     | PRIMARY KEY (transport_type_id)
+ ref_norm    | transport_type    | transport_type_transport_type_name_key       | UNIQUE          | UNIQUE (transport_type_name)
+ ref_norm    | zone              | zone_key_point_id_fkey                       | FOREIGN KEY     | FOREIGN KEY (key_point_id) REFERENCES ref_norm.zone_geometry(geometry_id)
+ ref_norm    | zone              | zone_geometry_id_fkey                        | FOREIGN KEY     | FOREIGN KEY (geometry_id) REFERENCES ref_norm.zone_geometry(geometry_id)
+ ref_norm    | zone              | zone_pkey                                    | PRIMARY KEY     | PRIMARY KEY (zone_id)
+ ref_norm    | zone              | zone_geometry_id_key_point_id_key            | UNIQUE          | UNIQUE NULLS NOT DISTINCT (geometry_id, key_point_id)
+ ref_norm    | zone_geometry     | zone_geometry_pkey                           | PRIMARY KEY     | PRIMARY KEY (geometry_id)
+ silver      | position          | position_b_id_fkey                           | FOREIGN KEY     | FOREIGN KEY (b_id) REFERENCES ref_norm.bus(bus_id)
+ silver      | position          | position_position_id_fkey                    | FOREIGN KEY     | FOREIGN KEY (position_id) REFERENCES raw."position"(position_id)
+ silver      | position          | position_pkey                                | PRIMARY KEY     | PRIMARY KEY (position_id)
+ silver      | position          | silver_unique_sim_time                       | UNIQUE          | UNIQUE (run_no, run_window_start, b_id, sim_ts)
+ silver      | position          | silver_unique_device_time                    | UNIQUE          | UNIQUE (run_no, run_window_start, b_id, dt)
+(51 rows)
+
+ table_schema | base_tables | views 
+--------------+-------------+-------
+ dq           |           1 |     1
+ mob          |           2 |     2
+ raw          |           3 |     2
+ ref          |           3 |     0
+ ref_norm     |          11 |     0
+ silver       |           1 |     3
+(6 rows)
+
+COMMIT

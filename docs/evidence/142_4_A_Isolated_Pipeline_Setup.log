@@ -1,0 +1,9 @@
+﻿STEP 142.4-A - ISOLATED PIPELINE SETUP
+Timestamp: 2026-12-16T19:07:12.9514139+03:00
+Source: transit_local_full
+Target: transit_test_142
+Raw: 153783
+Accepted: 149167
+Rejected: 4616
+Trajectories: 2039
+Source and target count checks: PASSED

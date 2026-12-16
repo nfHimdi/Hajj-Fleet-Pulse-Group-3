@@ -1,0 +1,169 @@
+﻿;
+; Archive created at 2026-12-16 16:48:57 UTC
+;     dbname: transit_local_full
+;     TOC Entries: 158
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 17.5 (Debian 17.5-1.pgdg110+1)
+;     Dumped by pg_dump version: 17.5 (Debian 17.5-1.pgdg110+1)
+;
+;
+; Selected TOC Entries:
+;
+16; 2615 109384 SCHEMA - dq student
+21; 2615 109486 SCHEMA - mob student
+8; 2615 95516 SCHEMA - raw student
+9; 2615 95517 SCHEMA - ref student
+12; 2615 109162 SCHEMA - ref_norm student
+15; 2615 109383 SCHEMA - silver student
+2; 3079 82469 EXTENSION - postgis 
+13010; 0 0 COMMENT - EXTENSION postgis 
+3; 3079 83551 EXTENSION - mobilitydb 
+13011; 0 0 COMMENT - EXTENSION mobilitydb 
+308; 1259 109385 TABLE silver position student
+310; 1259 109437 VIEW silver position_edge student
+313; 1259 109460 VIEW silver trajectory_segment_point student
+318; 1259 172978 VIEW dq gps_boundary_review student
+13012; 0 0 COMMENT dq VIEW gps_boundary_review student
+309; 1259 109412 TABLE dq rejected_position student
+280; 1259 95518 TABLE raw position student
+312; 1259 109452 VIEW dq summary student
+314; 1259 109487 TABLE mob bus_run student
+307; 1259 109318 TABLE ref_norm bus_plan student
+316; 1259 111454 VIEW mob bus_speed student
+281; 1259 95525 TABLE ref plans student
+317; 1259 111476 VIEW mob plan_speed student
+315; 1259 111408 TABLE mob zone_event student
+282; 1259 95530 TABLE raw load_audit student
+283; 1259 95535 SEQUENCE raw load_audit_batch_id_seq student
+13013; 0 0 SEQUENCE OWNED BY raw load_audit_batch_id_seq student
+284; 1259 95536 SEQUENCE raw position_position_id_seq student
+13014; 0 0 SEQUENCE OWNED BY raw position_position_id_seq student
+285; 1259 95537 TABLE raw sim_status student
+286; 1259 95543 VIEW raw run_window student
+287; 1259 95547 VIEW raw position_run_candidates student
+288; 1259 95552 SEQUENCE raw sim_status_status_id_seq student
+13015; 0 0 SEQUENCE OWNED BY raw sim_status_status_id_seq student
+289; 1259 95553 TABLE ref bus_plan student
+290; 1259 95556 TABLE ref buses student
+296; 1259 109204 TABLE ref_norm bus student
+295; 1259 109190 TABLE ref_norm carrier student
+292; 1259 109164 TABLE ref_norm company student
+291; 1259 109163 SEQUENCE ref_norm company_company_id_seq student
+294; 1259 109175 TABLE ref_norm office student
+293; 1259 109174 SEQUENCE ref_norm office_office_id_seq student
+301; 1259 109242 TABLE ref_norm plan student
+298; 1259 109221 TABLE ref_norm plan_type student
+297; 1259 109220 SEQUENCE ref_norm plan_type_plan_type_id_seq student
+306; 1259 109300 TABLE ref_norm plan_zone student
+300; 1259 109232 TABLE ref_norm transport_type student
+299; 1259 109231 SEQUENCE ref_norm transport_type_transport_type_id_seq student
+305; 1259 109279 TABLE ref_norm zone student
+303; 1259 109269 TABLE ref_norm zone_geometry student
+302; 1259 109268 SEQUENCE ref_norm zone_geometry_geometry_id_seq student
+304; 1259 109278 SEQUENCE ref_norm zone_zone_id_seq student
+311; 1259 109442 VIEW silver gps_segment_point student
+12673; 2604 95562 DEFAULT raw load_audit batch_id student
+12671; 2604 95563 DEFAULT raw position position_id student
+12675; 2604 95564 DEFAULT raw sim_status status_id student
+13001; 0 109412 TABLE DATA dq rejected_position student
+13002; 0 109487 TABLE DATA mob bus_run student
+13003; 0 111408 TABLE DATA mob zone_event student
+12670; 0 82791 TABLE DATA public spatial_ref_sys student
+12976; 0 95530 TABLE DATA raw load_audit student
+12974; 0 95518 TABLE DATA raw position student
+12979; 0 95537 TABLE DATA raw sim_status student
+12981; 0 95553 TABLE DATA ref bus_plan student
+12982; 0 95556 TABLE DATA ref buses student
+12975; 0 95525 TABLE DATA ref plans student
+12988; 0 109204 TABLE DATA ref_norm bus student
+12999; 0 109318 TABLE DATA ref_norm bus_plan student
+12987; 0 109190 TABLE DATA ref_norm carrier student
+12984; 0 109164 TABLE DATA ref_norm company student
+12986; 0 109175 TABLE DATA ref_norm office student
+12993; 0 109242 TABLE DATA ref_norm plan student
+12990; 0 109221 TABLE DATA ref_norm plan_type student
+12998; 0 109300 TABLE DATA ref_norm plan_zone student
+12992; 0 109232 TABLE DATA ref_norm transport_type student
+12997; 0 109279 TABLE DATA ref_norm zone student
+12995; 0 109269 TABLE DATA ref_norm zone_geometry student
+13000; 0 109385 TABLE DATA silver position student
+13016; 0 0 SEQUENCE SET raw load_audit_batch_id_seq student
+13017; 0 0 SEQUENCE SET raw position_position_id_seq student
+13018; 0 0 SEQUENCE SET raw sim_status_status_id_seq student
+13019; 0 0 SEQUENCE SET ref_norm company_company_id_seq student
+13020; 0 0 SEQUENCE SET ref_norm office_office_id_seq student
+13021; 0 0 SEQUENCE SET ref_norm plan_type_plan_type_id_seq student
+13022; 0 0 SEQUENCE SET ref_norm transport_type_transport_type_id_seq student
+13023; 0 0 SEQUENCE SET ref_norm zone_geometry_geometry_id_seq student
+13024; 0 0 SEQUENCE SET ref_norm zone_zone_id_seq student
+12786; 2606 109420 CONSTRAINT dq rejected_position rejected_position_pkey student
+12788; 2606 109497 CONSTRAINT mob bus_run bus_run_pkey student
+12793; 2606 111420 CONSTRAINT mob zone_event zone_event_pkey student
+12723; 2606 95566 CONSTRAINT raw load_audit load_audit_pkey student
+12719; 2606 95568 CONSTRAINT raw position position_pkey student
+12725; 2606 95570 CONSTRAINT raw sim_status sim_status_pkey student
+12727; 2606 95572 CONSTRAINT ref bus_plan bus_plan_pkey student
+12730; 2606 95574 CONSTRAINT ref buses buses_pkey student
+12732; 2606 95576 CONSTRAINT ref buses buses_plate_key student
+12721; 2606 95578 CONSTRAINT ref plans plans_pkey student
+12746; 2606 109212 CONSTRAINT ref_norm bus bus_pkey student
+12776; 2606 109322 CONSTRAINT ref_norm bus_plan bus_plan_pkey student
+12748; 2606 109214 CONSTRAINT ref_norm bus bus_plate_key student
+12743; 2606 109198 CONSTRAINT ref_norm carrier carrier_pkey student
+12734; 2606 109173 CONSTRAINT ref_norm company company_company_name_key student
+12736; 2606 109171 CONSTRAINT ref_norm company company_pkey student
+12739; 2606 109184 CONSTRAINT ref_norm office office_company_id_office_number_key student
+12741; 2606 109182 CONSTRAINT ref_norm office office_pkey student
+12762; 2606 109252 CONSTRAINT ref_norm plan plan_pkey student
+12751; 2606 109228 CONSTRAINT ref_norm plan_type plan_type_pkey student
+12753; 2606 109230 CONSTRAINT ref_norm plan_type plan_type_plan_type_name_key student
+12774; 2606 109307 CONSTRAINT ref_norm plan_zone plan_zone_pkey student
+12755; 2606 109239 CONSTRAINT ref_norm transport_type transport_type_pkey student
+12757; 2606 109241 CONSTRAINT ref_norm transport_type transport_type_transport_type_name_key student
+12769; 2606 109289 CONSTRAINT ref_norm zone zone_geometry_id_key_point_id_key student
+12765; 2606 109277 CONSTRAINT ref_norm zone_geometry zone_geometry_pkey student
+12771; 2606 109287 CONSTRAINT ref_norm zone zone_pkey student
+12780; 2606 109397 CONSTRAINT silver position position_pkey student
+12782; 2606 109399 CONSTRAINT silver position silver_unique_device_time student
+12784; 2606 109401 CONSTRAINT silver position silver_unique_sim_time student
+12789; 1259 111393 INDEX mob idx_bus_run_traj_gist student
+12790; 1259 111452 INDEX mob idx_zone_event_plan_role student
+12791; 1259 111453 INDEX mob idx_zone_event_zone student
+12728; 1259 95579 INDEX ref idx_bus_plan_plan_id student
+12749; 1259 109335 INDEX ref_norm idx_norm_bus_carrier student
+12777; 1259 109339 INDEX ref_norm idx_norm_bus_plan_plan student
+12744; 1259 109334 INDEX ref_norm idx_norm_carrier_company student
+12737; 1259 109333 INDEX ref_norm idx_norm_office_company student
+12758; 1259 109336 INDEX ref_norm idx_norm_plan_office student
+12759; 1259 109338 INDEX ref_norm idx_norm_plan_transport student
+12760; 1259 109337 INDEX ref_norm idx_norm_plan_type student
+12772; 1259 109340 INDEX ref_norm idx_norm_plan_zone_zone student
+12766; 1259 109341 INDEX ref_norm idx_norm_zone_key_point student
+12763; 1259 109342 INDEX ref_norm idx_norm_zone_source_geom student
+12767; 1259 109343 INDEX ref_norm idx_norm_zone_utm student
+12778; 1259 111536 INDEX silver idx_position_geom_utm_gist student
+12810; 2606 109421 FK CONSTRAINT dq rejected_position rejected_position_position_id_fkey student
+12811; 2606 109498 FK CONSTRAINT mob bus_run bus_run_b_id_fkey student
+12812; 2606 111431 FK CONSTRAINT mob zone_event zone_event_plan_id_role_fkey student
+12813; 2606 111426 FK CONSTRAINT mob zone_event zone_event_run_no_run_window_start_b_id_fkey student
+12814; 2606 111421 FK CONSTRAINT mob zone_event zone_event_zone_id_fkey student
+12794; 2606 95580 FK CONSTRAINT ref bus_plan bus_plan_b_id_fkey student
+12795; 2606 95585 FK CONSTRAINT ref bus_plan bus_plan_plan_id_fkey student
+12798; 2606 109215 FK CONSTRAINT ref_norm bus bus_carrier_code_fkey student
+12806; 2606 109323 FK CONSTRAINT ref_norm bus_plan bus_plan_b_id_fkey student
+12807; 2606 109328 FK CONSTRAINT ref_norm bus_plan bus_plan_plan_id_fkey student
+12797; 2606 109199 FK CONSTRAINT ref_norm carrier carrier_company_id_fkey student
+12796; 2606 109185 FK CONSTRAINT ref_norm office office_company_id_fkey student
+12799; 2606 109253 FK CONSTRAINT ref_norm plan plan_office_id_fkey student
+12800; 2606 109258 FK CONSTRAINT ref_norm plan plan_plan_type_id_fkey student
+12801; 2606 109263 FK CONSTRAINT ref_norm plan plan_transport_type_id_fkey student
+12804; 2606 109308 FK CONSTRAINT ref_norm plan_zone plan_zone_plan_id_fkey student
+12805; 2606 109313 FK CONSTRAINT ref_norm plan_zone plan_zone_zone_id_fkey student
+12802; 2606 109290 FK CONSTRAINT ref_norm zone zone_geometry_id_fkey student
+12803; 2606 109295 FK CONSTRAINT ref_norm zone zone_key_point_id_fkey student
+12808; 2606 109407 FK CONSTRAINT silver position position_b_id_fkey student
+12809; 2606 109402 FK CONSTRAINT silver position position_position_id_fkey student

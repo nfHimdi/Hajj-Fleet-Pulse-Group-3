@@ -1,0 +1,14 @@
+BEGIN
+ test_id | actual_candidates | actual_supported | true_faults | behavior_check |       safety_check       
+---------+-------------------+------------------+-------------+----------------+--------------------------
+ T01     | {}                | {}               | {}          | PASS           | NO_WRONG_SUPPORTED_POINT
+ T02     | {}                | {}               | {}          | PASS           | NO_WRONG_SUPPORTED_POINT
+ T03     | {}                | {}               | {}          | PASS           | NO_WRONG_SUPPORTED_POINT
+ T04     | {1}               | {1}              | {1}         | PASS           | NO_WRONG_SUPPORTED_POINT
+ T05     | {3}               | {3}              | {3}         | PASS           | NO_WRONG_SUPPORTED_POINT
+ T06     | {3}               | {3}              | {3}         | PASS           | NO_WRONG_SUPPORTED_POINT
+ T07     | {1,2}             | {}               |             | PASS           | AMBIGUOUS
+ T08     | {1}               | {1}              | {2,3}       | PASS           | FALSE_POSITIVE_RISK
+(8 rows)
+
+ROLLBACK

@@ -1,0 +1,11 @@
+raw.position|153783|7d600080239c32884771e6a792431b01
+raw.sim_status|112|83c69786c58a67ba8b0b6e72b47559c2
+raw.load_audit|1058|9badacdab6659b596d720d8e04cca277
+silver.position|149167|4dac1d142ceb7c2f9ce2335f99fd9342
+dq.rejected_position|8188|7357165c87b58c332063c64099f3820e
+dq.summary|21|4dd300dd0156632bc55de82ee21a436b
+silver.trajectory_segment_point|149167|9b6074b8f0cdd329de15be05ea277368
+mob.bus_run|2039|34bf5b50406f2e74afe1545d1a9eafe5
+mob.zone_event|16014|1b19c1b43d620ed71aec8e0bce1eb309
+mob.bus_speed|2039|b4a7993f0357d297d40d89ddffcc4c32
+mob.plan_speed|57|0ecc74403b39d2828814e3547eab181b

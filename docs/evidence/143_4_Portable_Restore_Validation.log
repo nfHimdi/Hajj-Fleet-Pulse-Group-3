@@ -1,0 +1,15 @@
+Backup SHA-256: PASSED
+ Container hajj-fleet-pulse-group-3-db-1 Running 
+ hajj-fleet-pulse-group-3-db-1 Copying .\backup\Hajj_Fleet_Pulse_Group3_Final_20261216_194857.dump to hajj-fleet-pulse-group-3-db-1:/tmp/group3_restore_96e074951d1d4ecba9056001d96a6b6e.dump
+ hajj-fleet-pulse-group-3-db-1 Copied .\backup\Hajj_Fleet_Pulse_Group3_Final_20261216_194857.dump to hajj-fleet-pulse-group-3-db-1:/tmp/group3_restore_96e074951d1d4ecba9056001d96a6b6e.dump
+Transferred backup SHA-256: PASSED
+
+Database|Raw|Clean|Rejected|Trajectories|Zones|BusSpeed|Plans|GPSAdvisory
+transit_demo_143_20261216_195501|153783|149167|4616|2039|16014|2039|57|12
+
+PORTABLE DATABASE RESTORE: PASSED
+Updated backup: Hajj_Fleet_Pulse_Group3_Final_20261216_194857.dump
+SHA256: e938240f91087007599b4c1d7b832cb88fa927ea581b0af91b22b6e86f917780
+Restore database: transit_demo_143_20261216_195501
+Baseline metrics: 9/9 MATCH
+STEP 143.4: PASSED

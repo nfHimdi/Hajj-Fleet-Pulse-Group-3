@@ -1,0 +1,33 @@
+BEGIN
+   database_name    
+--------------------
+ transit_local_full
+(1 row)
+
+ position_id |  b_id  | trajectory_segment_no | segment_reason | segment_size | isolation_status 
+-------------+--------+-----------------------+----------------+--------------+------------------
+         267 | 100159 |                     1 | START          |            1 | ISOLATED
+         345 | 100080 |                     1 | START          |            1 | ISOLATED
+         669 | 100057 |                     1 | START          |            1 | ISOLATED
+        4386 | 100755 |                     1 | START          |            1 | ISOLATED
+       16270 | 101537 |                     1 | START          |            1 | ISOLATED
+      103475 | 100177 |                     2 | HIGH_SPEED     |            1 | ISOLATED
+      124043 | 102972 |                     2 | HIGH_SPEED     |            1 | ISOLATED
+      125817 | 103103 |                     2 | HIGH_SPEED     |            1 | ISOLATED
+      137419 | 102071 |                     2 | HIGH_SPEED     |            1 | ISOLATED
+      143848 | 101541 |                     3 | HIGH_SPEED     |            1 | ISOLATED
+      149636 | 100258 |                     3 | HIGH_SPEED     |            1 | ISOLATED
+      153000 | 100765 |                     2 | HIGH_SPEED     |            1 | ISOLATED
+(12 rows)
+
+ candidates_found | isolated_points | non_isolated_points 
+------------------+-----------------+---------------------
+               12 |              12 |                   0
+(1 row)
+
+ raw_records | accepted_records | rejected_records | gps_jump_rejections 
+-------------+------------------+------------------+---------------------
+      153783 |           149167 |             4616 |                 298
+(1 row)
+
+ROLLBACK

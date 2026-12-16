@@ -1,0 +1,39 @@
+BEGIN
+DO
+CREATE VIEW
+COMMENT
+ position_id |  b_id  |  candidate_type   | in_kmh | out_kmh | context_status | review_action 
+-------------+--------+-------------------+--------+---------+----------------+---------------
+         267 | 100159 | START_POINT       |        |  351.53 | SUPPORTED      | REVIEW_ONLY
+         345 | 100080 | START_POINT       |        |  395.39 | SUPPORTED      | REVIEW_ONLY
+         669 | 100057 | START_POINT       |        |  314.17 | SUPPORTED      | REVIEW_ONLY
+        4386 | 100755 | START_POINT       |        |  605.03 | SUPPORTED      | REVIEW_ONLY
+       16270 | 101537 | START_POINT       |        |  256.52 | SUPPORTED      | REVIEW_ONLY
+      103475 | 100177 | INTERNAL_BOUNDARY | 226.63 |  118.86 | SUPPORTED      | REVIEW_ONLY
+      124043 | 102972 | END_POINT         | 352.30 |         | SUPPORTED      | REVIEW_ONLY
+      125817 | 103103 | END_POINT         | 176.17 |         | SUPPORTED      | REVIEW_ONLY
+      137419 | 102071 | END_POINT         | 409.66 |         | SUPPORTED      | REVIEW_ONLY
+      143848 | 101541 | END_POINT         | 653.00 |         | SUPPORTED      | REVIEW_ONLY
+      149636 | 100258 | END_POINT         | 637.55 |         | SUPPORTED      | REVIEW_ONLY
+      153000 | 100765 | END_POINT         | 267.72 |         | SUPPORTED      | REVIEW_ONLY
+(12 rows)
+
+NOTICE:  T01 - Candidate count: PASS
+NOTICE:  T02 - Known candidate matches: PASS
+NOTICE:  T03 - Advisory classification: PASS
+NOTICE:  T04 - Accepted candidate consistency: PASS
+NOTICE:  T05 - Baseline counts preserved: PASS
+DO
+  candidate_type   | context_status | candidates 
+-------------------+----------------+------------
+ END_POINT         | SUPPORTED      |          6
+ INTERNAL_BOUNDARY | SUPPORTED      |          1
+ START_POINT       | SUPPORTED      |          5
+(3 rows)
+
+      result       
+-------------------
+ TESTS PASSED: 5/5
+(1 row)
+
+COMMIT

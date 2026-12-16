@@ -1,0 +1,44 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="white", pad="0.24", nodesep="0.30", ranksep="0.40", splines=polyline, fontname="DejaVu Sans", fontsize=19, labelloc=t, labeljust=l, label="HAJJ FLEET PULSE  /  GROUP 3\nSystem architecture | Local implementation and full-run capture"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.18,0.12", color="#94A3B8", fillcolor="#F8FAFC", fontcolor="#152C42", penwidth=1.2];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#64748B", fontcolor="#475569", arrowsize=0.65, penwidth=1.2];
+  sim [label="LOCAL SIMULATOR\nDocker service: sim | port 8080\nWebSocket positions + REST status", fillcolor="#E3EFFB", color="#5488BD"];
+  csv [label="REFERENCE SOURCES\nbuses.csv / plans.csv\nREST bus-to-plan mapping", fillcolor="#E3EFFB", color="#5488BD"];
+  {rank=same; sim; csv;}
+  ingest [label="PYTHON INGESTER V4\nMicro-batches: 1,000 rows or 1 s\nStatus polling: 60 s | reconnect / backoff"];
+  loader [label="PYTHON REFERENCE LOADERS\nreference_loader.py\nbus_plan_loader.py"];
+  {rank=same; ingest; loader;}
+  sim -> ingest [label=" GPS JSON / status "];
+  csv -> loader [label=" CSV / REST "];
+  subgraph cluster_db {
+    label="POSTGRESQL 17  /  POSTGIS 3.5.2  /  MOBILITYDB 1.3.0"; labeljust=l; fontsize=12; fontname="DejaVu Sans Bold"; color="#B8C7D6"; style="rounded"; margin=17;
+    raw [label="RAW INGESTION  /  raw\nposition: original JSONB + GPS fields\nsim_status | load_audit\nRun-window identity", fillcolor="#E9F1FC", color="#7297C3"];
+    ref [label="REFERENCE STAGING  /  ref\nbuses | plans | bus_plan", fillcolor="#E9F1FC", color="#7297C3"];
+    {rank=same; raw; ref;}
+    clean [label="DATA QUALITY & CLEANING\nRun-time mapping and validation\nDuplicate / late / GPS-jump checks", fillcolor="#F0F4FA"];
+    norm [label="NORMALIZED REFERENCE  /  ref_norm\n11 relational tables | 3NF design\nBus, plan, carrier, company, office, zones", fillcolor="#E8F4EE", color="#6D9E85"];
+    {rank=same; clean; norm;}
+    dq [label="QUALITY AUDIT  /  dq\nrejected_position\nHourly summary view", fillcolor="#FFF2E1", color="#C69B62"];
+    silver [label="CLEAN GPS  /  silver\nposition + edge and segment views\nSplit long gaps (>120 s) and high-speed edges", fillcolor="#E8F4EE", color="#6D9E85"];
+    {rank=same; dq; silver;}
+    traj [label="TEMPORAL TRAJECTORIES  /  mob.bus_run\ntgeompoint | EPSG:32637\nGap-aware sequences", fillcolor="#EAE8F8", color="#9083BD"];
+    zone [label="ZONE VISITS  /  mob.zone_event\nEntry, exit, dwell and boundary flags\nAssigned plan-zone roles", fillcolor="#EAE8F8", color="#9083BD"];
+    {rank=same; traj; zone;}
+    analytics [label="ANALYTICS Q1\nmob.bus_speed | mob.plan_speed\nDistance, speed, five slowest plans\nZone dwell and interval merging", fillcolor="#E3EFFB", color="#5488BD"];
+    idx [label="PERFORMANCE Q2\nB-tree run/time | GiST spatial\nSpeed-filter comparison\nEXPLAIN ANALYZE / BUFFERS", fillcolor="#E3EFFB", color="#5488BD"];
+    {rank=same; analytics; idx;}
+    raw -> clean; ref -> norm;
+    norm -> clean [label=" bus validation ", constraint=false];
+    clean -> silver [label=" accepted "]; clean -> dq [label=" rejected "];
+    silver -> traj; norm -> zone [label=" plan / zone geometry "];
+    traj -> zone [label=" temporal intersection ", constraint=false];
+    traj -> analytics; zone -> analytics;
+    silver -> idx [label=" query benchmarks "];
+  }
+  ingest -> raw [label=" PostgreSQL COPY + audit "];
+  loader -> ref [label=" reference load "];
+  report [label="VALIDATION & DELIVERABLES\nReconciliation | fingerprints | benchmark evidence\nERD, report, README and demonstration", fillcolor="#F2F5F8", color="#7890A5"];
+  analytics -> report; idx -> report; dq -> report [style=dashed, constraint=false];
+  note [shape=plain, fontsize=9, fontcolor="#475569", label="Database isolation: transit = validated development | transit_local_full = full local capture | transit_official = reserved for shared feed.\nArrows describe data flow, not foreign-key constraints. Full-run processing remains to be validated."];
+  report -> note [style=invis];
+}

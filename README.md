@@ -532,3 +532,10 @@ PowerShell, Visual Studio Code, DBeaver, and Git.
 Team members are responsible for understanding,
 reviewing, and explaining all submitted code and results.
 
+## 👥 Project Team — Group 3
+
+| [@nfHimdi](https://github.com/nfHimdi) | [@Alaa-Alnour](https://github.com/Alaa-Alnour) | [@ziadfAlharish](https://github.com/ziadfAlharish) | [@zyad](https://github.com/zyad) |
+| :---: | :---: | :---: | :---: |
+| ![](https://github.com/nfHimdi.png?size=100) | ![](https://github.com/Alaa-Alnour.png?size=100) | ![](https://github.com/ziadfAlharish.png?size=100) | ![](https://github.com/zyad.png?size=100) |
+| Team Member | Team Member | Team Member | Team Member |
+

@@ -530,7 +530,7 @@ MobilityDB, Docker Desktop, Docker Compose, WSL2,
 PowerShell, Visual Studio Code, DBeaver, and Git.
 
 Team members are responsible for understanding,
-reviewing, and explaining all submitted code and results.
+reviewing, and explaining all submitted code and results. 
 
 ## 👥 Project Team — Group 3
 
